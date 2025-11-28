@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beads Sutra | The Digital Maison Proposal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ========================================
+        JETWEB LABS | CORE DESIGN SYSTEM 
+        Client: Beads Sutra
+        Author: Devansh Biyani, CTO
+        ========================================
+        */
+
+        :root {
+            --onyx: #111111;
+            --onyx-light: #1a1a1a;
+            --pearl: #F5F5F5;
+            --pearl-dim: #cccccc;
+            --gold: #D4AF37;
+            --gold-light: #F4D06F;
+            --gold-muted: #8a7020;
+            --danger: #ff4d4d;
+            --success: #00b894;
+            
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+
+            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--onyx);
+            color: var(--pearl);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* UTILITIES & ANIMATIONS */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s var(--ease-luxury);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-text { color: var(--gold); }
+        .serif { font-family: var(--font-head); }
+        
+        button { cursor: pointer; border: none; outline: none; transition: all 0.3s ease; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--onyx); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-muted); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ========================================
+        SECTION 1: THE HERO (PARALLAX)
+        ========================================
+        */
+        #hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #222 0%, #111 100%);
+        }
+
+        .bead-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold-muted));
+            opacity: 0.6;
+            animation: floatBeads 10s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes floatBeads {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero-content {
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .hero-pre {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--pearl-dim);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--gold);
+            transition: all 0.4s var(--ease-luxury);
+            z-index: -1;
+        }
+
+        .cta-btn:hover::before { left: 0; }
+        .cta-btn:hover { color: var(--onyx); }
+
+        /* ========================================
+        SECTION 2: THE "DM TRAP"
+        ========================================
+        */
+        #problem-solution {
+            min-height: 100vh;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .split-pane {
+            flex: 1;
+            min-width: 400px;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .pane-chaos {
+            background: #1a1a1a;
+            border-right: 1px solid #333;
+        }
+
+        .pane-order {
+            background: var(--onyx);
+        }
+
+        .chaos-visual {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .chat-bubble {
+            background: #333;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #888;
+            position: absolute;
+            width: max-content;
+            max-width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .cb-1 { top: 10%; left: 10%; animation: shake 5s infinite; }
+        .cb-2 { top: 30%; right: 10%; background: #444; animation: shake 6s infinite reverse; }
+        .cb-3 { top: 50%; left: 20%; background: var(--danger); color: white; animation: shake 4s infinite; }
+        .cb-4 { top: 70%; right: 20%; font-style: italic; }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2px, 2px) rotate(1deg); }
+            50% { transform: translate(-2px, -2px) rotate(-1deg); }
+            75% { transform: translate(2px, -2px) rotate(0deg); }
+        }
+
+        .order-visual {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-card {
+            background: white;
+            color: var(--onyx);
+            padding: 2rem;
+            width: 280px;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+            transform: scale(0.9);
+            transition: transform 0.5s var(--ease-luxury);
+        }
+
+        .order-card:hover { transform: scale(1); }
+
+        .check-circle {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--success);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .pane-title {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pane-desc { color: #888; font-size: 0.95rem; }
+
+        /* ========================================
+        SECTION 3: THE VIRTUAL SHOWROOM & BUILDER
+        ========================================
+        */
+        #signature-store {
+            padding: 6rem 2rem;
+            background: #0f0f0f;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-head h2 { font-size: 3rem; margin-bottom: 1rem; color: var(--gold); }
+
+        /* -- Tab Switcher -- */
+        .showroom-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--pearl-dim);
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--pearl);
+            border-color: var(--gold);
+        }
+
+        /* -- Gallery -- */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #151515;
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover { border-color: var(--gold-muted); }
+
+        .product-img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease-luxury);
+            opacity: 0.8;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #111 10%, transparent);
+        }
+
+        .p-name { font-family: var(--font-head); font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .p-price { color: var(--gold); font-weight: 500; }
+
+        /* -- Bespoke Builder (Simulation) -- */
+        #builder-interface {
+            display: none; /* Toggled via JS */
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #151515;
+            border: 1px solid #333;
+            min-height: 600px;
+        }
+        
+        #builder-interface.active { display: flex; flex-wrap: wrap; }
+
+        .builder-viz {
+            flex: 2;
+            min-width: 400px;
+            background: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bag-base {
+            width: 300px;
+            height: 300px;
+            background-image: url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=800&auto=format&fit=crop'); 
+            background-size: cover;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+            transition: filter 0.5s ease;
+        }
+
+        .strap-overlay {
+            position: absolute;
+            top: 50px; left: 50px; right: 50px; bottom: 50px;
+            border: 5px solid transparent; /* Simulated Strap */
+            border-radius: 50% 50% 0 0;
+            z-index: 2;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        .builder-controls {
+            flex: 1;
+            padding: 3rem;
+            border-left: 1px solid #333;
+        }
+
+        .control-group { margin-bottom: 2rem; }
+        .control-label { display: block; margin-bottom: 1rem; color: var(--gold); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;}
+        
+        .color-opt {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            cursor: pointer;
+            border: 2px solid #333;
+            transition: transform 0.2s;
+        }
+        .color-opt:hover, .color-opt.selected { transform: scale(1.2); border-color: var(--pearl); }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold);
+            color: var(--onyx);
+            font-weight: 600;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        /* ========================================
+        SECTION 4: PRICING (The Investment)
+        ========================================
+        */
+        #pricing {
+            padding: 6rem 2rem;
+            background: var(--onyx-light);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            align-items: center;
+        }
+
+        .price-card {
+            background: var(--onyx);
+            border: 1px solid #333;
+            padding: 3rem 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border: 1px solid var(--gold);
+            transform: scale(1.05);
+            background: #151515;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .plan-name { font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 1rem; }
+        .plan-price { font-size: 2.5rem; color: var(--gold); margin-bottom: 2rem; font-weight: 300; }
+        .plan-price span { font-size: 1rem; color: #666; }
+
+        .features-list { list-style: none; text-align: left; margin-bottom: 2rem; }
+        .features-list li { padding: 0.8rem 0; border-bottom: 1px solid #222; color: #ccc; font-size: 0.9rem; }
+        .features-list li i { color: var(--gold); margin-right: 10px; width: 20px; }
+
+        /* ========================================
+        CART DRAWER
+        ========================================
+        */
+        .cart-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 90;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .cart-drawer {
+            position: fixed; top: 0; right: -100%;
+            width: 400px; height: 100%;
+            background: #111;
+            z-index: 100;
+            border-left: 1px solid var(--gold-muted);
+            transition: right 0.5s var(--ease-luxury);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open { right: 0; }
+
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #333; margin-bottom: 2rem; }
+        .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .cart-thumb { width: 80px; height: 80px; background: #333; object-fit: cover; }
+        
+        /* ========================================
+        FOOTER
+        ========================================
+        */
+        footer { padding: 4rem 2rem; text-align: center; border-top: 1px solid #333; font-size: 0.8rem; color: #666; }
+        
+    </style>
+</head>
+<body>
+
+    <nav style="position: fixed; top: 0; width: 100%; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; z-index: 50; mix-blend-mode: difference;">
+        <div style="font-family: 'Playfair Display'; font-size: 1.5rem; font-weight: 700;">BEADS SUTRA</div>
+        <div style="font-size: 1.2rem; cursor: pointer;" onclick="toggleCart()">
+            <i class="fa-solid fa-bag-shopping"></i> <span id="cart-count" style="font-size: 0.8rem; vertical-align: top;">(0)</span>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content fade-in-up">
+            <div class="hero-pre">The Proposal</div>
+            <h1 class="hero-title serif">You Create Masterpieces.<br>We Build the Gallery.</h1>
+            <p class="hero-subtitle">Transitioning Beads Sutra from an Instagram Page to a Digital Maison.</p>
+            <button class="cta-btn" onclick="document.getElementById('signature-store').scrollIntoView()">Enter the Atelier</button>
+        </div>
+    </section>
+
+    <section id="problem-solution">
+        <div class="split-pane pane-chaos">
+            <div class="chaos-visual">
+                <div class="chat-bubble cb-1">"How much for the blue one?"</div>
+                <div class="chat-bubble cb-2">"Wait, is this still available?"</div>
+                <div class="chat-bubble cb-3">"Payment sent via GPay... confirm??"</div>
+                <div class="chat-bubble cb-4">"Sorry, sold out yesterday."</div>
+            </div>
+            <h3 class="pane-title serif">The DM Trap</h3>
+            <p class="pane-desc">Lost screenshots. Manual tracking. Late replies. Managing luxury sales in DMs dilutes the brand value and caps your revenue.</p>
+        </div>
+        <div class="split-pane pane-order">
+            <div class="order-visual">
+                <div class="order-card">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="serif">Order #4290 Confirmed</h4>
+                    <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">Inventory Updated Automatically.</p>
+                </div>
+            </div>
+            <h3 class="pane-title serif">The Digital Boutique</h3>
+            <p class="pane-desc">Automated inventory. Seamless checkout. A buying experience as elegant as the bags you craft.</p>
+        </div>
+    </section>
+
+    <section id="signature-store">
+        <div class="section-head fade-in-up">
+            <h2 class="serif">Signature Experience</h2>
+            <div class="showroom-tabs">
+                <button class="tab-btn active" onclick="switchView('gallery')">Virtual Showroom</button>
+                <button class="tab-btn" onclick="switchView('builder')">Bespoke Builder</button>
+            </div>
+        </div>
+
+        <div id="gallery-interface" class="gallery-container fade-in-up">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800&auto=format&fit=crop" class="product-img" alt="Bag">
+                <div class="product-info">
+                    <div class="p-name serif">The Midnight Pearl</div>
+                    <div class="p-price">₹4,500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop" class="product-img" alt="Bag">
+                <div class="product-info">
+                    <div class="p-name serif">Golden Hour Tote</div>
+                    <div class="p-price">₹6,200</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop" class="product-img" alt="Bag">
+                <div class="product-info">
+                    <div class="p-name serif">Emerald Weaver</div>
+                    <div class="p-price">₹5,100</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="builder-interface" class="fade-in-up">
+            <div class="builder-viz">
+                <div class="bag-base" id="custom-bag"></div>
+                <div class="strap-overlay" id="custom-strap"></div>
+                <div style="position: absolute; bottom: 20px; color: #555; font-size: 0.8rem;">LIVE PREVIEW RENDER</div>
+            </div>
+            <div class="builder-controls">
+                <h3 class="serif" style="margin-bottom: 2rem; font-size: 1.5rem;">Customize Your Piece</h3>
+                
+                <div class="control-group">
+                    <span class="control-label">Bead Palette</span>
+                    <div class="color-opt selected" style="background: #F5F5F5;" onclick="updateBag('pearl', this)"></div>
+                    <div class="color-opt" style="background: #eebb99;" onclick="updateBag('rose', this)"></div>
+                    <div class="color-opt" style="background: #333333;" onclick="updateBag('onyx', this)"></div>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">Strap Material</span>
+                    <button style="padding: 10px 20px; border: 1px solid #444; color: white; background: transparent; margin-right: 10px;" onclick="updateStrap('gold')">Gold Chain</button>
+                    <button style="padding: 10px 20px; border: 1px solid #444; color: white; background: transparent;" onclick="updateStrap('pearl')">Pearl Handle</button>
+                </div>
+
+                <div style="margin-top: auto;">
+                    <div style="font-size: 1.5rem; color: var(--gold); margin-bottom: 10px;" id="custom-price">₹5,500</div>
+                    <button class="btn-add-cart" onclick="addToCart()">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="serif fade-in-up" style="font-size: 2.5rem; color: var(--pearl);">The Investment</h2>
+        <p class="fade-in-up" style="color: #888;">Select the tier that matches your ambition.</p>
+
+        <div class="pricing-grid">
+            <div class="price-card fade-in-up">
+                <div class="plan-name">The Boutique</div>
+                <div class="plan-price">₹29k <span>/ one-time</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> Custom Portfolio Website</li>
+                    <li><i class="fa-solid fa-check"></i> WhatsApp Order Integration</li>
+                    <li><i class="fa-solid fa-check"></i> Basic Gallery</li>
+                </ul>
+                <button class="cta-btn" style="font-size: 0.8rem; padding: 0.8rem 2rem;">Select</button>
+            </div>
+
+            <div class="price-card featured fade-in-up">
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--gold); color: black; padding: 5px 15px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">Recommended</div>
+                <div class="plan-name">The Atelier</div>
+                <div class="plan-price">₹59k <span>/ one-time</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> <strong>Full E-commerce Engine</strong></li>
+                    <li><i class="fa-solid fa-check"></i> Inventory Management</li>
+                    <li><i class="fa-solid fa-check"></i> "Build Your Own Bag" Feature</li>
+                    <li><i class="fa-solid fa-check"></i> Payment Gateway Setup</li>
+                </ul>
+                <button class="cta-btn" style="background: var(--gold); color: black;">Select</button>
+            </div>
+
+            <div class="price-card fade-in-up">
+                <div class="plan-name">The Maison</div>
+                <div class="plan-price">₹99k <span>/ one-time</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> Everything in Atelier</li>
+                    <li><i class="fa-solid fa-check"></i> Native Mobile App (iOS/Android)</li>
+                    <li><i class="fa-solid fa-check"></i> Priority Marketing Funnels</li>
+                </ul>
+                <button class="cta-btn" style="font-size: 0.8rem; padding: 0.8rem 2rem;">Select</button>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 6rem 2rem; text-align: center; background: radial-gradient(circle at center, #222 0%, #000 100%);">
+        <h2 class="serif" style="font-size: 3rem; margin-bottom: 2rem;">Let's turn your followers<br>into <span class="gold-text">collectors</span>.</h2>
+        <a href="mailto:devansh@jetweblabs.com" class="cta-btn" style="text-decoration: none; display: inline-block;">Approve Proposal</a>
+    </section>
+
+    <footer>
+        &copy; 2025 Jetweb Labs | Prepared for Beads Sutra
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <span class="serif" style="font-size: 1.5rem;">Your Bag</span>
+            <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items">
+            <p style="color: #666; font-style: italic;">Your bag is currently empty.</p>
+        </div>
+        <div style="margin-top: auto;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                <span>Total</span>
+                <span class="gold-text" id="cart-total">₹0</span>
+            </div>
+            <button class="cta-btn" style="width: 100%; background: var(--pearl); color: var(--onyx);">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. PARTICLE SYSTEM FOR HERO
+        const hero = document.getElementById('hero');
+        for(let i=0; i<30; i++) {
+            let p = document.createElement('div');
+            p.className = 'bead-particle';
+            let size = Math.random() * 10 + 5;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            hero.appendChild(p);
+        }
+
+        // 2. INTERSECTION OBSERVER FOR FADE INS
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // 3. SHOWROOM SWITCHER
+        function switchView(view) {
+            const gallery = document.getElementById('gallery-interface');
+            const builder = document.getElementById('builder-interface');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            if (view === 'gallery') {
+                gallery.style.display = 'grid';
+                builder.style.display = 'none';
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                gallery.style.display = 'none';
+                builder.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        // 4. BESPOKE BUILDER LOGIC
+        let currentPrice = 5500;
+        
+        function updateBag(color, btn) {
+            const bag = document.getElementById('custom-bag');
+            // Using CSS filters to simulate color change on the single image asset
+            if(color === 'pearl') bag.style.filter = 'none';
+            if(color === 'rose') bag.style.filter = 'sepia(0.5) hue-rotate(-30deg)';
+            if(color === 'onyx') bag.style.filter = 'grayscale(1) brightness(0.7)';
+
+            // Update UI
+            document.querySelectorAll('.color-opt').forEach(el => el.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function updateStrap(type) {
+            const strap = document.getElementById('custom-strap');
+            const priceEl = document.getElementById('custom-price');
+            
+            if(type === 'gold') {
+                strap.style.borderTop = '5px solid var(--gold)';
+                currentPrice = 6500;
+            } else {
+                strap.style.borderTop = '5px dotted var(--pearl)';
+                currentPrice = 5500;
+            }
+            priceEl.innerText = `₹${currentPrice.toLocaleString()}`;
+        }
+
+        // 5. CART LOGIC
+        let cartCount = 0;
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('open');
+        }
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').innerText = `(${cartCount})`;
+            
+            // Add visual item to cart
+            const cartContainer = document.getElementById('cart-items');
+            if(cartCount === 1) cartContainer.innerHTML = ''; // Clear empty msg
+
+            const item = document.createElement('div');
+            item.className = 'cart-item';
+            item.innerHTML = `
+                <div class="cart-thumb" style="background:url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=200') center/cover"></div>
+                <div>
+                    <div class="serif">Bespoke Piece #${Math.floor(Math.random()*9000)+1000}</div>
+                    <div class="gold-text">₹${currentPrice.toLocaleString()}</div>
+                </div>
+            `;
+            cartContainer.appendChild(item);
+            
+            document.getElementById('cart-total').innerText = `₹${(cartCount * currentPrice).toLocaleString()}`;
+            
+            toggleCart();
+        }
+
+        // Initialize default view
+        updateStrap('gold');
+    </script>
+</body>
+</html>
