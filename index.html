@@ -460,10 +460,29 @@
         }
 
         .plan-name { font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 1rem; }
-        .plan-price { font-size: 2.5rem; color: var(--gold); margin-bottom: 2rem; font-weight: 300; }
+        .plan-price { font-size: 2.5rem; color: var(--gold); margin-bottom: 0.5rem; font-weight: 300; }
         .plan-price span { font-size: 1rem; color: #666; }
+        
+        .discount-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
 
-        .features-list { list-style: none; text-align: left; margin-bottom: 2rem; }
+        .old-price {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .features-list { list-style: none; text-align: left; margin-bottom: 2rem; margin-top: 1rem; }
         .features-list li { padding: 0.8rem 0; border-bottom: 1px solid #222; color: #ccc; font-size: 0.9rem; }
         .features-list li i { color: var(--gold); margin-right: 10px; width: 20px; }
 
@@ -610,12 +629,19 @@
 
     <section id="pricing">
         <h2 class="serif fade-in-up" style="font-size: 2.5rem; color: var(--pearl);">The Investment</h2>
+        <div style="display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: 5px 15px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 1rem; margin-top: 1rem;">
+            Limited Time Offer
+        </div>
         <p class="fade-in-up" style="color: #888;">Select the tier that matches your ambition.</p>
 
         <div class="pricing-grid">
             <div class="price-card fade-in-up">
                 <div class="plan-name">The Boutique</div>
-                <div class="plan-price">₹29k <span>/ one-time</span></div>
+                <div class="plan-price">
+                    <span class="old-price">₹29k</span>
+                    ₹14.5k
+                </div>
+                <div class="discount-badge">50% OFF</div>
                 <ul class="features-list">
                     <li><i class="fa-solid fa-check"></i> Custom Portfolio Website</li>
                     <li><i class="fa-solid fa-check"></i> WhatsApp Order Integration</li>
@@ -627,7 +653,11 @@
             <div class="price-card featured fade-in-up">
                 <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--gold); color: black; padding: 5px 15px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">Recommended</div>
                 <div class="plan-name">The Atelier</div>
-                <div class="plan-price">₹59k <span>/ one-time</span></div>
+                <div class="plan-price">
+                    <span class="old-price">₹59k</span>
+                    ₹29.5k
+                </div>
+                <div class="discount-badge">50% OFF</div>
                 <ul class="features-list">
                     <li><i class="fa-solid fa-check"></i> <strong>Full E-commerce Engine</strong></li>
                     <li><i class="fa-solid fa-check"></i> Inventory Management</li>
@@ -639,7 +669,11 @@
 
             <div class="price-card fade-in-up">
                 <div class="plan-name">The Maison</div>
-                <div class="plan-price">₹99k <span>/ one-time</span></div>
+                <div class="plan-price">
+                    <span class="old-price">₹99k</span>
+                    ₹49.5k
+                </div>
+                <div class="discount-badge">50% OFF</div>
                 <ul class="features-list">
                     <li><i class="fa-solid fa-check"></i> Everything in Atelier</li>
                     <li><i class="fa-solid fa-check"></i> Native Mobile App (iOS/Android)</li>
